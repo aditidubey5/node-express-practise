@@ -10,9 +10,18 @@ fs.mkdir(path.join(__dirname, "/test"), {}, (err) => {
 //Create and Write
 fs.writeFile(
   path.join(__dirname, "/test", "hello.txt"),
-  "Hello World!",
+  "Hello World! ",
   (err) => {
     if (err) throw err;
     console.log("Written");
+    //Append File
+    fs.appendFile(
+      path.join(__dirname, "/test", "hello.txt"),
+      "I love Node.js",
+      (err) => {
+        if (err) throw err;
+        console.log("Appended");
+      },
+    );
   },
 );
