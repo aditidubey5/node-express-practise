@@ -1,5 +1,6 @@
-const Person = require("./person");
+const Logger = require("./logger");
+const logger = new Logger();
 
-const person1 = new Person("Jane Doe", 18);
+logger.on("message", (data) => console.log("Called listener:", data));
 
-person1.greeting();
+logger.log("Hello World");
