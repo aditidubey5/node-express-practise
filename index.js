@@ -1,6 +1,13 @@
-const Logger = require("./logger");
-const logger = new Logger();
+const http = require("http");
+const path = require("path");
+const fs = require("fs");
 
-logger.on("message", (data) => console.log("Called listener:", data));
+const server = http.createServer((req, res) => {
+  if (req.url === "/") {
+    res.end("<h1>Home</h1");
+  }
+});
 
-logger.log("Hello World");
+const port = process.env.port || 5000;
+
+server.listen(port, () => console.log(`server running on pot ${port}`));
